@@ -2,15 +2,13 @@ using UnityEngine;
 
 public class Bullet : MonoBehaviour
 {
-    public float speed = 50f;
+    public float damage = 10f;
 
     private Rigidbody2D rb;
 
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
-
-        rb.AddForce(transform.right * speed, ForceMode2D.Impulse);
 
         Destroy(gameObject, 5f);
     }
@@ -19,6 +17,11 @@ public class Bullet : MonoBehaviour
     {
         if (collision.CompareTag("Enemy"))
         {
+            Health enemyHealth = collision.GetComponent<Health>();
+            if (enemyHealth != null)
+            {
+                enemyHealth.TakeDamage(damage);
+            }
             Destroy(gameObject);
         }
     }

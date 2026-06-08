@@ -106,6 +106,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e19f11eec3b6794183d453f62340aed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  speed: 50
+  damage: 10
 --- !u!61 &4158660770188732485
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -177,5 +179,5 @@ Rigidbody2D:
     m_Bits: 0
   m_Interpolate: 0
   m_SleepingMode: 1
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
   m_Constraints: 4

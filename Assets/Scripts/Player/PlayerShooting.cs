@@ -5,7 +5,7 @@ using UnityEngine;
 public class PlayerShooting : MonoBehaviour
 {
     [Header("Shooting Settings")]
-    public float damage = 10f;
+    public float speed = 50f;
     public float fireRate = 0.5f;
     public int currentAmmo = 30;
     public int clipSize = 30;
@@ -50,7 +50,11 @@ public class PlayerShooting : MonoBehaviour
         animator.ResetTrigger("OnShoot");
         animator.SetTrigger("OnShoot");
 
-        Instantiate(bulletPrefab, firePoint.position, firePoint.rotation);
+        float direction = transform.localScale.x > 0 ? 1f : -1f;
+        Vector2 bulletDirection = new Vector2(direction, 0f);
+
+        GameObject bullet = Instantiate(bulletPrefab, firePoint.position, firePoint.rotation);
+        bullet.GetComponent<Rigidbody2D>().AddForce(bulletDirection * speed, ForceMode2D.Impulse);
 
         currentAmmo--;
         currentAmmoTxt.text = currentAmmo.ToString();
@@ -90,5 +94,12 @@ public class PlayerShooting : MonoBehaviour
         Debug.Log("Reloaded! Current ammo: " + currentAmmo);
 
         isReloading = false;
+    }
+
+    public void AddAmmo(int amount)
+    {
+        totalAmmo += amount;
+        totalAmmo = Mathf.Clamp(totalAmmo, 0, maxAmmo);
+        totalAmmoTxt.text = totalAmmo.ToString();
     }
 }
