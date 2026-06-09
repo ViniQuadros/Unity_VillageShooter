@@ -31,7 +31,7 @@ public class Health : MonoBehaviour
         if (currentHealth <= 0f && !isDead)
         {
             isDead = true;
-            StartCoroutine(Die());
+            Die();
             return;
         }
 
@@ -39,7 +39,12 @@ public class Health : MonoBehaviour
         animator.SetTrigger("OnDamage");
     }
 
-    private IEnumerator Die()
+    public virtual void Die()
+    {
+        StartCoroutine(DieRoutine());
+    }
+
+    private IEnumerator DieRoutine()
     {
         Rigidbody2D rb = GetComponent<Rigidbody2D>();
         if (rb != null)

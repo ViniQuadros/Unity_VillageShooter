@@ -4,5 +4,7 @@ public enum PlayerStates
 {
     Idle,
     Walking,
-    Sprinting
+    Sprinting,
+    Jumping,
+    Climbing
 }

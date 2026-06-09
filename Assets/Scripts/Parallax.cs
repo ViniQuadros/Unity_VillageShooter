@@ -2,30 +2,35 @@ using UnityEngine;
 
 public class Parallax : MonoBehaviour
 {
-    private float startPos, lenght;
     public GameObject cam;
     public float parallaxEffect;
+
+    private float startPos, length;
 
     void Start()
     {
         startPos = transform.position.x;
-        lenght = GetComponent<SpriteRenderer>().bounds.size.x;
+        length = GetComponent<SpriteRenderer>().bounds.size.x;
     }
 
-    void FixedUpdate()
+    void Update()
     {
         float distance = cam.transform.position.x * parallaxEffect;
         float movement = cam.transform.position.x * (1 - parallaxEffect);
 
-        float distanceFromCam = cam.transform.position.x - transform.position.x;
+        transform.position = new Vector3(
+            startPos + distance,
+            transform.position.y,
+            transform.position.z
+        );
 
-        if (movement > startPos + lenght)
+        if (movement > startPos + length)
         {
-            startPos += lenght;
+            startPos += length;
         }
-        else if (movement < startPos - lenght)
+        else if (movement < startPos - length)
         {
-            startPos -= lenght;
+            startPos -= length;
         }
     }
 }

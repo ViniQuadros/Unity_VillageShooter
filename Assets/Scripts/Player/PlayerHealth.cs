@@ -1,5 +1,7 @@
+using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class PlayerHealth : Health
 {
@@ -31,5 +33,17 @@ public class PlayerHealth : Health
     void UpdateHealthText()
     {
         healthText.text = currentHealth.ToString();
+    }
+
+    public override void Die()
+    {
+        base.Die();
+        StartCoroutine(ResetGame());
+    }
+
+    private IEnumerator ResetGame()
+    {
+        yield return new WaitForSeconds(2f);
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 }
