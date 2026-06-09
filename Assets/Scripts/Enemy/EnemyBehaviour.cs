@@ -177,7 +177,7 @@ public class EnemyBehaviour : MonoBehaviour
 
         if (hit != null)
         {
-            hit.GetComponent<Health>()?.TakeDamage(attackDamage);
+            hit.GetComponent<PlayerHealth>()?.TakeDamage(attackDamage);
         }
     }
 

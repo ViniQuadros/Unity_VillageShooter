@@ -3,6 +3,7 @@ using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
 {
+    public Transform groundCheck;
     public float moveSpeed = 5f;
     public float sprintSpeed = 10f;
     public float jumpForce = 5f;
@@ -11,6 +12,7 @@ public class PlayerMovement : MonoBehaviour
     private Rigidbody2D rb;
     private Vector2 moveInput;
     private bool isSprinting;
+    private bool canJump;
 
     private void Awake()
     {
@@ -20,6 +22,11 @@ public class PlayerMovement : MonoBehaviour
     void Start()
     {
         currentState = PlayerStates.Idle;
+    }
+
+    private void Update()
+    {
+        canJump = Physics2D.OverlapCircle(groundCheck.position, 0.1f, LayerMask.GetMask("Ground"));
     }
 
     private void FixedUpdate()
@@ -48,7 +55,11 @@ public class PlayerMovement : MonoBehaviour
 
     public void Jump()
     {
-        rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+        if (canJump)
+        {
+            rb.AddForce(new Vector2(0f, jumpForce), ForceMode2D.Impulse);
+            canJump = false;
+        }
     }
 
     public void SetSprinting(bool sprinting)
